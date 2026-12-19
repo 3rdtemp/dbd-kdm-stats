@@ -550,6 +550,35 @@ function renderRecords(){
   }).join(''):`<div class="empty-state">해당 조건에 맞는 경기 기록이 없습니다.</div>`;
   $('load-more').hidden=days.length<=shown.length;
 }
+// Clicking a statistical column toggles its descending/ascending direction.
+// Category uses original-first / licensed-first instead of numeric ordering.
+const KILLER_COLUMN_SORTS = Object.freeze({
+  category:['category-original','category-licensed'],
+  matches:['matches','matches-asc'],
+  wins:['wins','wins-asc'],
+  losses:['losses','losses-asc'],
+  winrate:['winrate','winrate-asc']
+});
+function syncKillerSortHeaders(){
+  const mode=state.filters.killerSort;
+  const picker=$('killer-sort');
+  if(picker && picker.value!==mode)picker.value=mode;
+  document.querySelectorAll('#killer-stats-table thead th[data-sort-key]').forEach(th=>{
+    const key=th.dataset.sortKey, options=KILLER_COLUMN_SORTS[key]||[];
+    const which=options.indexOf(mode),active=which!==-1;
+    const direction=active?(which===0?'descending':'ascending'):'none';
+    th.setAttribute('aria-sort',direction);
+    const button=th.querySelector('button[data-killer-sort]');
+    if(!button)return;
+    const icon=button.querySelector('.killer-sort-icon');
+    if(icon)icon.textContent=active?(which===0?'▼':'▲'):'↕';
+    const label=button.textContent.replace(/[↕▼▲]/g,'').trim();
+    const activeText=key==='category' ? (which===0?'오리지널 먼저':'라이선스 먼저')
+      : (which===0?'높은 순':'낮은 순');
+    button.setAttribute('aria-label',`${label} 정렬${active?' ('+activeText+')':''}. 클릭하여 정렬 전환`);
+    button.title=active?`${activeText} · 클릭하여 반대 방향 정렬`:'클릭하여 정렬 (처음: 많은 순)';
+  });
+}
 function renderKillers(){
   const f=state.filters,all=getKillerStats(state.selectedYear);
   const total=all.reduce((a,k)=>a+k.total,0);
@@ -561,11 +590,24 @@ function renderKillers(){
   const orderList=[...KILLER_ORDER,...killerOrder().filter(name=>!KILLER_PORTRAITS[name])];
   const orderIndex=new Map(orderList.map((name,index)=>[name,index]));
   const rosterOrder=(a,b)=>(orderIndex.get(a.name)??Number.MAX_SAFE_INTEGER)-(orderIndex.get(b.name)??Number.MAX_SAFE_INTEGER)||kr(a,b);
-  if(f.killerSort==='matches')list.sort((a,b)=>b.total-a.total||pct(b.wins,b.total)-pct(a.wins,a.total)||rosterOrder(a,b));
-  else if(f.killerSort==='winrate')list.sort((a,b)=>pct(b.wins,b.total)-pct(a.wins,a.total)||b.total-a.total||rosterOrder(a,b));
-  else if(f.killerSort==='winrate-asc')list.sort((a,b)=>pct(a.wins,a.total)-pct(b.wins,b.total)||b.total-a.total||rosterOrder(a,b));
-  else if(f.killerSort==='name')list.sort(kr);
+  // Sorting uses original round-level results; ties preserve official release order.
+  const mode=f.killerSort;
+  const categoryOrder=(value)=>mode==='category-licensed'
+    ? (value==='licensed'?0:value==='original'?1:2)
+    : (value==='original'?0:value==='licensed'?1:2);
+  if(mode==='category-original'||mode==='category-licensed'){
+    list.sort((a,b)=>categoryOrder(a.category)-categoryOrder(b.category)||rosterOrder(a,b));
+  }else if(['matches','matches-asc','wins','wins-asc','losses','losses-asc'].includes(mode)){
+    const key=mode.startsWith('matches')?'total':mode.startsWith('wins')?'wins':'losses';
+    const dir=mode.endsWith('-asc')?1:-1;
+    list.sort((a,b)=>dir*(a[key]-b[key])||rosterOrder(a,b));
+  }else if(mode==='winrate'||mode==='winrate-asc'){
+    const dir=mode==='winrate-asc'?1:-1;
+    // An unplayed killer has no win rate, so always place 0-match entries last.
+    list.sort((a,b)=>((!a.total)-(!b.total))||dir*(pct(a.wins,a.total)-pct(b.wins,b.total))||rosterOrder(a,b));
+  }else if(mode==='name')list.sort(kr);
   else list.sort(rosterOrder);
+  syncKillerSortHeaders();
   $('killer-table').innerHTML=list.map(k=>{
     const p=pct(k.wins,k.total), tone=!k.total?'':p>=70?'good':p<50?'bad':'';
     return `<tr class="killer-stat-row" data-killer-detail="${esc(k.name)}" title="${esc(k.name)} 상세 전적 보기"><td class="name"><a class="killer-stat-link" href="#killer/${encodeURIComponent(k.name)}" aria-label="${esc(k.name)} 상세 전적 보기">${esc(k.name)} <span class="killer-link-arrow" aria-hidden="true">↗</span></a></td><td><span class="category-chip">${k.category==='original'?'오리지널':k.category==='licensed'?'라이선스':'분류 확인'}</span></td><td>${k.total}</td><td>${k.wins}</td><td>${k.losses}</td><td><div class="rate-inline"><div class="bar-track"><div class="bar-fill ${p>=70?'positive':''}" style="width:${p}%"></div></div><strong class="${tone}">${k.total?rate(k.wins,k.total,0):'—'}</strong></div></td></tr>`;
@@ -789,6 +831,14 @@ function attachEvents(){
   for(const [id,key] of [['record-search','recordSearch'],['record-mode','recordMode'],['record-year','recordYear'],['record-month','recordMonth'],['record-outcome','recordOutcome']]){
     $(id).addEventListener('input',e=>{state.filters[key]=e.target.value;state.recordLimit=12;renderRecords();});
   }
+  $('killer-stats-table').querySelector('thead').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-killer-sort]');
+    if(!button)return;
+    const options=KILLER_COLUMN_SORTS[button.dataset.killerSort];
+    if(!options)return;
+    state.filters.killerSort=state.filters.killerSort===options[0]?options[1]:options[0];
+    renderKillers();
+  });
   for(const [id,key] of [['killer-search','killerSearch'],['killer-year','killerYear'],['killer-category','killerCategory'],['killer-sort','killerSort']]){
     $(id).addEventListener('input',e=>{state.filters[key]=e.target.value;renderKillers();});
   }

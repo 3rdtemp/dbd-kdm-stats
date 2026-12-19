@@ -371,3 +371,34 @@
 /* Trend badge appears beside the win/loss title without covering charts. */
 .detail-form-signal{border:1px solid var(--stroke);background:var(--surface2);border-radius:10px;padding:9px 12px}
 @media(max-width:480px){.detail-form-signal{padding:9px 11px}}
+
+
+/* v1.6.14: sortable killer-stat headings and aligned data columns. */
+#page-killers .stats-table{table-layout:fixed;min-width:680px;font-variant-numeric:tabular-nums}
+#page-killers .stats-table .killer-name-col{width:28%}
+#page-killers .stats-table .killer-category-col{width:18%}
+#page-killers .stats-table .killer-number-col{width:10%}
+#page-killers .stats-table .killer-rate-col{width:24%}
+#page-killers .stats-table th:nth-child(2),
+#page-killers .stats-table td:nth-child(2){text-align:left}
+#page-killers .stats-table th:nth-child(n+3):nth-child(-n+5),
+#page-killers .stats-table td:nth-child(n+3):nth-child(-n+5){text-align:center}
+#page-killers .stats-table th:nth-child(6),
+#page-killers .stats-table td:nth-child(6){text-align:right}
+#page-killers .killer-sort-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 3px;
+  margin:-6px -3px;border:0;border-radius:5px;background:transparent;color:inherit;
+  font:inherit;letter-spacing:inherit;line-height:1.35;white-space:nowrap;cursor:pointer}
+#page-killers .killer-sort-icon{font-size:10px;opacity:.55;min-width:12px;text-align:center;transition:opacity .15s}
+#page-killers .stats-table th[data-sort-key] .killer-sort-btn:hover{color:var(--text)}
+#page-killers .stats-table th[data-sort-key] .killer-sort-btn:hover .killer-sort-icon{opacity:1}
+#page-killers .stats-table th[aria-sort="ascending"] .killer-sort-btn,
+#page-killers .stats-table th[aria-sort="descending"] .killer-sort-btn{color:var(--primary)}
+#page-killers .stats-table th[aria-sort="ascending"] .killer-sort-icon,
+#page-killers .stats-table th[aria-sort="descending"] .killer-sort-icon{opacity:1}
+#page-killers .killer-sort-btn:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+#page-killers .stats-table th.rate-th .killer-sort-btn{justify-content:flex-end}
+#page-killers .stats-table td:nth-child(6) .rate-inline{justify-content:flex-end}
+@media(max-width:700px){
+  #page-killers .stats-table{min-width:655px}
+  #page-killers .killer-sort-btn{gap:4px}
+}
