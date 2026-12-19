@@ -1,12 +1,13 @@
-/* v1.6.18 — 50% font size reduction on desktop and mobile. */
+/* v1.6.19 — Killer selection gallery typography: 150% of v1.6.18. */
+/* Applies to the gallery cards only. Detail cards, roulette and tables are unchanged. */
 .killer-gallery .killer-select-card .killer-card-name {
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-height: 24px;
+  min-height: 36px;
   padding: 4px 6px 0;
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 850;
   line-height: 1.2;
   text-align: center;
@@ -18,30 +19,30 @@
 .killer-gallery .killer-select-card .killer-card-meta {
   box-sizing: border-box;
   padding: 0 6px 8px;
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 750;
   line-height: 1.25;
   white-space: nowrap;
 }
 .killer-gallery .killer-select-card .killer-card-meta strong {
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 900;
 }
 @media (max-width: 680px) {
   .killer-gallery .killer-select-card .killer-card-name {
-    font-size: 9px;
-    min-height: 23px;
+    font-size: 13.5px;
+    min-height: 34px;
     padding: 4px 4px 0;
   }
   .killer-gallery .killer-select-card .killer-card-meta,
   .killer-gallery .killer-select-card .killer-card-meta strong {
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 @media (max-width: 430px) {
   .killer-gallery .killer-select-card .killer-card-name {
-    font-size: 8px;
-    min-height: 22px;
+    font-size: 12px;
+    min-height: 34px;
     padding: 4px 3px 0;
   }
   .killer-gallery .killer-select-card .killer-card-meta {
@@ -49,6 +50,6 @@
   }
   .killer-gallery .killer-select-card .killer-card-meta,
   .killer-gallery .killer-select-card .killer-card-meta strong {
-    font-size: 7px;
+    font-size: 10.5px;
   }
 }

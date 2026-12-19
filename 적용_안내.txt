@@ -1,0 +1,17 @@
+KDM DATA ROOM v1.6.19 - 살인마 선택창 글씨 1.5배 조정
+
+교체 파일 (GitHub 저장소 최상위 경로)
+1) index.html
+2) killer-gallery-typography.css
+
+GitHub Code -> Add file -> Upload files에서 두 파일을 업로드하고 Commit changes를 누르세요.
+index.html 안의 CSS 캐시 버전도 ?v=1.6.19로 변경했습니다.
+두 파일 중 하나만 교체하면 변경이 적용되지 않을 수 있습니다.
+
+기존 대비 글씨 크기
+PC: 이름 10 -> 15px / 전적 및 승률 10 -> 15px
+태블릿 (681px 미만, 430px 초과): 이름 9 -> 13.5px / 전적 및 승률 8 -> 12px
+모바일 (430px 이하): 이름 8 -> 12px / 전적 및 승률 7 -> 10.5px
+긴 이름에 필요한 이름 영역 높이만 조절하고 초상화·열 수·전적 데이터는 변경하지 않습니다.
+
+config.js, app.js, styles.css, data/records.json, GitHub Actions는 수정할 필요가 없습니다.
