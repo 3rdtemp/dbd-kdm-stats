@@ -1,12 +1,12 @@
-/* v1.6.17 — compact and legible killer selection cards. */
+/* v1.6.18 — 50% font size reduction on desktop and mobile. */
 .killer-gallery .killer-select-card .killer-card-name {
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-height: 44px;
+  min-height: 24px;
   padding: 4px 6px 0;
-  font-size: 20px;
+  font-size: 10px;
   font-weight: 850;
   line-height: 1.2;
   text-align: center;
@@ -18,30 +18,30 @@
 .killer-gallery .killer-select-card .killer-card-meta {
   box-sizing: border-box;
   padding: 0 6px 8px;
-  font-size: 20px;
+  font-size: 10px;
   font-weight: 750;
   line-height: 1.25;
   white-space: nowrap;
 }
 .killer-gallery .killer-select-card .killer-card-meta strong {
-  font-size: 20px;
+  font-size: 10px;
   font-weight: 900;
 }
 @media (max-width: 680px) {
   .killer-gallery .killer-select-card .killer-card-name {
-    font-size: 18px;
-    min-height: 42px;
+    font-size: 9px;
+    min-height: 23px;
     padding: 4px 4px 0;
   }
   .killer-gallery .killer-select-card .killer-card-meta,
   .killer-gallery .killer-select-card .killer-card-meta strong {
-    font-size: 16px;
+    font-size: 8px;
   }
 }
 @media (max-width: 430px) {
   .killer-gallery .killer-select-card .killer-card-name {
-    font-size: 16px;
-    min-height: 40px;
+    font-size: 8px;
+    min-height: 22px;
     padding: 4px 3px 0;
   }
   .killer-gallery .killer-select-card .killer-card-meta {
@@ -49,6 +49,6 @@
   }
   .killer-gallery .killer-select-card .killer-card-meta,
   .killer-gallery .killer-select-card .killer-card-meta strong {
-    font-size: 14px;
+    font-size: 7px;
   }
 }

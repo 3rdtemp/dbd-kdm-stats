@@ -1,13 +1,13 @@
-KDM DATA ROOM v1.6.15 - PC/모바일 살인마 선택 카드 글자 크기 50% 축소
+KDM DATA ROOM v1.6.18 - 살인마 선택창 글씨 크기 실제 적용 오류 수정
 
-1. 압축을 해제합니다.
-2. GitHub 저장소 3rdtemp/dbd-kdm-stats의 루트 styles.css 파일을 새 파일로 교체합니다.
-3. Commit changes를 누른 뒤 배포 완료를 확인합니다.
-4. 사이트에 기존 글씨 크기가 남아 있다면 Ctrl+Shift+R(모바일은 사이트 새로고침 및 브라우저 캐시 초기화)을 실행합니다.
+원인: styles.css보다 뒤에 불러오는 killer-gallery-typography.css의 더 높은 우선순위 규칙이 20px/16px 글꼴 크기를 계속 적용하고 있었습니다.
 
-수정 내용
-- PC 이름 11px → 5.5px, 전적/승률 10px → 5px
-- 모바일(430px 이하) 이름 10px → 5px, 전적/승률 9px → 4.5px, 승률 10px → 5px
-- 텍스트에 맞춘 카드 하단 여백만 소폭 조정했습니다.
-- 살인마 초상화, 데이터, 정렬, 룰렛, 전적 자동 저장은 변경하지 않습니다.
-- index.html과 app.js는 변경하지 않아 기존 버전 표기는 그대로 남습니다.
+덮어쓸 파일 두 개 (GitHub 저장소 최상위 경로):
+- index.html
+- killer-gallery-typography.css
+
+중요: index.html만 올리면 안 됩니다. 둘 다 저장소 루트에 올리고 Commit changes를 누르세요.
+변경: PC 살인마 이름/전적/승률 20 -> 10px; 태블릿 이름 18 -> 9px, 전적/승률 16 -> 8px;
+모바일 (430px 이하) 이름 16 -> 8px, 전적/승률 14 -> 7px.
+CSS 주소의 버전 번호를 1.6.18로 갱신하여 캐시로 옛 글꼴이 남지 않도록 했습니다.
+기존 app.js, styles.css, config.js, data/records.json, GitHub Actions는 건드리지 않습니다.
